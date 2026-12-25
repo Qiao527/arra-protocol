@@ -20,7 +20,8 @@ const MICRO = 1e6;
 /**
  * Where an auction clears. Same walk as ArraBonds._clear: from the lowest rate up, fill each tick
  * until the issue is full; everyone filled earns the last tick's rate, and that tick fills pro rata.
- * Undersubscribed: every bid fills and the rate is the highest rate anyone bid.
+ * Undersubscribed: stop at the lowest rate whose bids reach the minimum, and fill that tick whole.
+ * Higher bids are refunded, so a token bid at the maximum rate can't set the rate for everyone.
  *
  * A bid the contract would have rejected (under 1 USDC, off-tick, or above the maximum rate) can't be
  * in the book, so it is skipped and counted in `rejected`. When `succeeds` is false the other fields
@@ -50,6 +51,7 @@ export function clearAuction({ principal, minPrincipal, maxRateBps, bids }) {
     totalBid += amount;
   }
 
+  const target = totalBid >= want ? want : min;
   let placed = 0n;
   let clearingRateBps = 0;
   let fill = 0n;
@@ -61,7 +63,7 @@ export function clearAuction({ principal, minPrincipal, maxRateBps, bids }) {
     demand = d;
     fill = d < want - placed ? d : want - placed;
     placed += fill;
-    if (placed === want) break;
+    if (placed >= target) break;
   }
 
   return {

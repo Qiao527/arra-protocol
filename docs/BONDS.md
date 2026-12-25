@@ -41,21 +41,22 @@ The sponsor pays more than the average loss, knowingly. At a 5% probability the 
 
 ## 3. How the auction sets the price
 
-The sponsor names the principal it wants, the least it will accept, and the most it will pay, and escrows that maximum plus the fee. Investors bid an amount and a rate in steps of 0.25 points, with the money attached. At the close, the contract fills bids from the lowest rate up until the issue is full. Everyone filled earns the last rate reached, and bids at that rate share what is left pro rata. US Treasury auctions use the same uniform-price rule.
+The sponsor names the principal it wants, the least it will accept, and the most it will pay, and escrows that maximum plus the fee. Investors bid an amount and a rate in steps of 0.25 points, with the money attached. At the close, the contract fills bids from the lowest rate up until the issue is full. Everyone filled earns the last rate reached, and bids at that rate share what is left pro rata. US Treasury auctions use the same uniform-price rule. If the bids don't cover the whole issue, it clears at the lowest rate whose bids reach the sponsor's minimum, and higher bids are refunded. If they don't reach the minimum, the auction fails and everyone is refunded.
 
 | Book ($1,000,000 wanted, $500,000 minimum, 20% maximum rate) | Bid | Placed | Clearing rate | Fill at that rate | Premium |
 | --- | --- | --- | --- | --- | --- |
 | Five bids, 8% to 15% | $1,500,000 | $1,000,000 | 12.00% | $200,000 of $400,000 | $120,000 |
-| Only the three lowest | $800,000 | $800,000 | 11.00% | $250,000 of $250,000 | $88,000 |
-| Those three plus $1 at 20% | $800,001 | $800,001 | 20.00% | $1 of $1 | $160,000 |
+| Only the three lowest | $800,000 | $550,000 | 9.50% | $300,000 of $300,000 | $52,250 |
+| Those three plus $1 at 20% | $800,001 | $550,000 | 9.50% | $300,000 of $300,000 | $52,250 |
 
-(Table 4. The code that produced it was compared with the compiled contract on 400 random auctions and 2,166 bids, and agreed to the micro-dollar.)
+(Table 4. The third row is there because an earlier version of the contract cleared a short book at the highest rate bid, so that $1 would have moved everyone to 20%. Now it moves nothing.)
 
 **Why this removes the order-book limit.** Arra's promo cover is priced by walking a prediction market's order book, and hedged there, so a large cover pays the price of the worst contract it has to buy and stops when the book runs out. A bond is not hedged anywhere. The bidders' own money is the payout, so its size is limited by how much capital wants the risk at a rate the sponsor will pay. That is a different limit, not the absence of one: with no bidders there is no bond.
 
 **Where the auction is weak.**
 
-- **The third row is a real flaw.** When bids cover the minimum but not the full amount, the highest bid sets the rate for everyone. Any bidder can add a $1 bid at the maximum rate and, if the issue is not full, lift its own return to the sponsor's ceiling. Here $1 costs the sponsor $72,000. Until the contract changes, a sponsor's defences are to set the minimum equal to the full amount, or to set a maximum rate it would be content to pay.
+- **The last bid needed sets the rate for everyone.** That is what one price for all means. When bids only just cover the issue, a small bid at a high rate can be the one that completes it, and then it prices the whole issue. The sponsor's real protection is its maximum rate, so it should be one the sponsor would be content to pay.
+- **A short book buys less cover than was bid.** In the second row $800,000 was offered and $550,000 was placed, because the sponsor said $500,000 would do. A sponsor that wants more should set a higher minimum, and accept that the auction may fail.
 - **Large bidders shade.** With one price for all, a bidder that wants a lot has a reason to ask a higher rate, or for less, than it really wants (Ausubel et al., 2014). Few bidders means a poor price.
 - **Bids are public and final.** A bidder can't withdraw if news breaks before the close, so the sensible time to bid is the last minute.
 
@@ -202,12 +203,12 @@ A collateralized debt obligation did the same thing with mortgages: pool, tranch
 
 What is different: a club's title and a week of rain share no obvious cause, while house prices shared one; each bond is fully funded; positions are public; and pools don't buy pools. What is not different: someone has to estimate the probabilities, and if one method is wrong it is wrong for every bond at once. A shared mistake is a common factor even when the events are independent.
 
-**What the group caps fix.** A portfolio's limits are set at deployment and enforced on every bid: a maximum per series and per risk group. If no group can exceed 10% of the pool, as in the example, three whole groups can fail together and senior is still paid in full. That holds with no model.
+**What the group caps fix.** A portfolio's limits are set at deployment and enforced on every bid: a maximum per series, per event and per risk group. If no group can exceed 10% of the pool, as in the example, three whole groups can fail together and senior is still paid in full. That holds with no model.
 
 **What they don't fix.**
 
 - A cause that crosses groups. A pandemic cancels matches, festivals and conferences, however they are labelled.
-- A wrong label. The sponsor writes the group and the curator accepts it. The contract does not check that two series on the *same event* share a group, so with two labels a pool can hold twice its cap on one outcome.
+- A wrong label. The sponsor writes the group and the curator accepts it. The per-event cap stops a pool from buying one registered event twice under two labels, but the same real-world event worded differently registers as a different event. The curator's review is what catches that, not the code.
 - Wrong probabilities.
 
 ## 8. Full collateral, compared with AIG
@@ -253,7 +254,7 @@ The costs are round illustrative numbers. A licensed business with counsel, risk
 - **The simulation leaves things out:** voided events (principal back, no premium, so many voids could leave senior's coupon short), events that exclude one another, probabilities that move during the term, and anything that goes wrong in the contracts, the oracle or USDC.
 - **No exit.** Notes are transferable tokens with no venue to sell them on. Assume the money is locked until the event resolves.
 - **Idle collateral earns nothing.** That costs the sponsor about 2 points of rate on a 180-day bond.
-- **Undersubscribed auctions can be pushed to the maximum rate** (section 3).
+- **A barely filled auction is priced by its last bid** (section 3).
 - **Curator, manager and owner have real discretion** over listing, over what a pool buys and at what rate, and over vetoes. They can't take the collateral. They can make poor or conflicted choices with it.
 - **Legal form is unresolved.** The notes are likely to be securities.
 

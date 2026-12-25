@@ -224,7 +224,7 @@ test("auction: the textbook case, by hand", () => {
   assert.deepEqual(bids.map((b) => allocateBid(b, c).notes), [200, 600, 0, 200]);
 });
 
-test("auction: undersubscribed fills everyone at the highest rate bid; under the minimum it fails", () => {
+test("auction: undersubscribed clears at the lowest rate that reaches the minimum; under it, it fails", () => {
   const bids = [{ amount: 400, rateBps: 500 }, { amount: 200, rateBps: 800 }];
   const c = clearAuction({ principal: 1_000, minPrincipal: 600, maxRateBps: 2_000, bids });
   assert.equal(c.succeeds, true);
@@ -258,11 +258,36 @@ test("auction: bids the contract would refuse are left out and counted", () => {
   }
 });
 
-/** The definition, not the algorithm: rate = the lowest rate at which cumulative demand covers the issue. */
+test("auction: a $1 bid at the maximum rate can't move an undersubscribed auction", () => {
+  // The first version of the contract cleared these at the highest rate bid: $1 took everyone from 11% to 20%.
+  const book = [{ amount: 250_000, rateBps: 800 }, { amount: 300_000, rateBps: 950 }, { amount: 250_000, rateBps: 1_100 }];
+  const at = (bids) => clearAuction({ principal: 1_000_000, minPrincipal: 500_000, maxRateBps: 2_000, bids });
+  const before = at(book);
+  assert.deepEqual([before.placed, before.clearingRateBps, before.marginalFill, before.marginalDemand], [550_000, 950, 300_000, 300_000]);
+  const dollar = { amount: 1, rateBps: 2_000 };
+  const after = at([...book, dollar]);
+  assert.deepEqual({ ...after, totalBid: 0 }, { ...before, totalBid: 0 });
+  assert.deepEqual(allocateBid(dollar, after), { notes: 0, refund: 1 });
+  assert.deepEqual(allocateBid(book[2], after), { notes: 0, refund: 250_000 }); // above the clearing rate too
+});
+
+test("auction: the rule switches exactly when bids reach the principal", () => {
+  const at = (last) => clearAuction({ principal: 1_000, minPrincipal: 500, maxRateBps: 2_000, bids: [{ amount: 600, rateBps: 500 }, { amount: last, rateBps: 900 }] });
+  const full = at(400);
+  assert.deepEqual([full.placed, full.clearingRateBps], [1_000, 900]);
+  const short = at(399.999999);
+  assert.deepEqual([short.placed, short.clearingRateBps, short.marginalFill], [600, 500, 600]);
+});
+
+/**
+ * The definition, not the algorithm: the rate is the lowest one at which cumulative demand covers the
+ * target, where the target is the whole issue if the bids cover it and the minimum if they don't.
+ */
 function bruteForce({ principal, minPrincipal, bids }) {
   const demandUpTo = (r) => bids.reduce((s, b) => (b.rateBps <= r ? s + b.micro : s), 0n);
   const rates = bids.map((b) => b.rateBps).sort((a, b) => a - b);
-  const rate = rates.find((r) => demandUpTo(r) >= principal) ?? rates.at(-1) ?? 0;
+  const target = demandUpTo(Infinity) >= principal ? principal : minPrincipal;
+  const rate = rates.find((r) => demandUpTo(r) >= target) ?? rates.at(-1) ?? 0;
   const below = demandUpTo(rate - 1);
   const at = demandUpTo(rate) - below;
   const placed = below + at < principal ? below + at : principal;

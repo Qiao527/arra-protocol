@@ -243,12 +243,12 @@ function histogramOf(sorted, f) {
 
 // ---------------------------------------------------------------------------------- reference rate
 
-/** Defaults for referenceRate. Every one is a judgement call or a dated market input; see docs/BONDS.md. */
+/** Defaults for referenceRate. All four are judgement calls; docs/BONDS.md says where each comes from. */
 export const REFERENCE_DEFAULTS = {
-  sharpe: 0.25, // extra return asked per unit of standard deviation
+  sharpe: 0.25, // extra return asked per unit of standard deviation; reproduces 2026 cat-bond multiples
   riskAversion: 4, // relative risk aversion of the investors who might buy
   investorCapital: 50_000_000, // dollars those investors have for this kind of risk
-  collateralYieldBps: 400, // yearly yield given up, because locked USDC earns nothing today
+  collateralYieldBps: 430, // yearly T-bill yield given up, because locked USDC earns nothing today
 };
 
 /**

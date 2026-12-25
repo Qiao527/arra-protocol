@@ -1,5 +1,10 @@
 import { ArrowRight } from "./components/Icons.jsx";
 import { useEffect, useState } from "react";
+import HomePage from "./pages/HomePage.jsx";
+import BondsPage from "./pages/BondsPage.jsx";
+import BondPage from "./pages/BondPage.jsx";
+import IssuePage from "./pages/IssuePage.jsx";
+import PortfolioPage from "./pages/PortfolioPage.jsx";
 import PromisePage from "./pages/PromisePage.jsx";
 import VerifyPage from "./pages/VerifyPage.jsx";
 import DeskPage from "./pages/DeskPage.jsx";
@@ -17,8 +22,16 @@ function parseHash() {
   if (m) return { page: "verify", policyId: Number(m[1]), params };
   if (path.startsWith("/verify")) return { page: "verify", policyId: null, params };
   if (path.startsWith("/desk")) return { page: "desk", params };
-  return { page: "promise", params };
+  if (path.startsWith("/promise")) return { page: "promise", params };
+  const b = path.match(/^\/b\/(\d+)/);
+  if (b) return { page: "bond", seriesId: Number(b[1]), params };
+  if (path.startsWith("/bonds")) return { page: "bonds", params };
+  if (path.startsWith("/issue")) return { page: "issue", params };
+  if (path.startsWith("/portfolio")) return { page: "portfolio", params };
+  return { page: "home", params };
 }
+
+const MERCHANT = ["promise", "verify", "desk"];
 
 export default function App() {
   const [route, setRoute] = useState(parseHash);
@@ -43,11 +56,9 @@ export default function App() {
     try { setAccount(await connect()); } catch (e) { setWalletErr(e.message); }
   }
 
-  const nav = [
-    ["promise", "#/", "Make a promise"],
-    ["verify", "#/verify", "Verify"],
-    ["desk", "#/desk", "Risk desk"],
-  ];
+  const nav = MERCHANT.includes(route.page)
+    ? [["home", "#/", "Event bonds"], ["promise", "#/promise", "Make a promise"], ["verify", "#/verify", "Verify"], ["desk", "#/desk", "Risk desk"]]
+    : [["bonds", "#/bonds", "Bonds"], ["portfolio", "#/portfolio", "Portfolio"], ["issue", "#/issue", "Issue"], ["promise", "#/promise", "Merchants"]];
 
   return (
     <>
@@ -74,6 +85,11 @@ export default function App() {
       {route.page === "promise" && <Ticker />}
     <div className="shell">
       <main id="make" key={route.page} className={route.page === "promise" ? "on-promise" : undefined}>
+        {route.page === "home" && <HomePage />}
+        {route.page === "bonds" && <BondsPage />}
+        {route.page === "bond" && <BondPage seriesId={route.seriesId} />}
+        {route.page === "issue" && <IssuePage />}
+        {route.page === "portfolio" && <PortfolioPage />}
         {route.page === "promise" && <PromisePage account={account} onConnect={onConnect} />}
         {route.page === "verify" && <VerifyPage policyId={route.policyId} params={route.params} account={account} />}
         {route.page === "desk" && <DeskPage account={account} onConnect={onConnect} />}

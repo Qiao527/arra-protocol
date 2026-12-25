@@ -1,0 +1,1007 @@
+{
+ "abi": [
+  {
+   "type": "constructor",
+   "inputs": [
+    {
+     "name": "owner_",
+     "type": "address",
+     "internalType": "address"
+    },
+    {
+     "name": "proofs_",
+     "type": "address",
+     "internalType": "contract IResultProofs"
+    },
+    {
+     "name": "settlers_",
+     "type": "address[]",
+     "internalType": "address[]"
+    },
+    {
+     "name": "threshold_",
+     "type": "uint8",
+     "internalType": "uint8"
+    },
+    {
+     "name": "disputeWindow_",
+     "type": "uint64",
+     "internalType": "uint64"
+    },
+    {
+     "name": "adminDelay_",
+     "type": "uint64",
+     "internalType": "uint64"
+    },
+    {
+     "name": "proofGrace_",
+     "type": "uint64",
+     "internalType": "uint64"
+    }
+   ],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "MAX_SETTLERS",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "acceptOwnership",
+   "inputs": [],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "adminDelay",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint64",
+     "internalType": "uint64"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "cancelConfig",
+   "inputs": [],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "disputeWindow",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint64",
+     "internalType": "uint64"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "epoch",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint64",
+     "internalType": "uint64"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "eventIdOf",
+   "inputs": [
+    {
+     "name": "t",
+     "type": "tuple",
+     "internalType": "struct ArraEventOracle.Terms",
+     "components": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "internalType": "string"
+      },
+      {
+       "name": "source",
+       "type": "string",
+       "internalType": "string"
+      },
+      {
+       "name": "observeAfter",
+       "type": "uint64",
+       "internalType": "uint64"
+      },
+      {
+       "name": "resolveBy",
+       "type": "uint64",
+       "internalType": "uint64"
+      },
+      {
+       "name": "geminiEventId",
+       "type": "bytes32",
+       "internalType": "bytes32"
+      },
+      {
+       "name": "symbolHash",
+       "type": "bytes32",
+       "internalType": "bytes32"
+      }
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "stateMutability": "pure"
+  },
+  {
+   "type": "function",
+   "name": "executeConfig",
+   "inputs": [],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "finalize",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "isSettler",
+   "inputs": [
+    {
+     "name": "a",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "bool",
+     "internalType": "bool"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "outcomeOf",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint8",
+     "internalType": "enum ArraEventOracle.Outcome"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "overturn",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "owner",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "pendingOwner",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "proofGrace",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint64",
+     "internalType": "uint64"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "proofs",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "contract IResultProofs"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "provenOutcome",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint8",
+     "internalType": "enum ArraEventOracle.Outcome"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "queueConfig",
+   "inputs": [
+    {
+     "name": "settlers_",
+     "type": "address[]",
+     "internalType": "address[]"
+    },
+    {
+     "name": "threshold_",
+     "type": "uint8",
+     "internalType": "uint8"
+    },
+    {
+     "name": "disputeWindow_",
+     "type": "uint64",
+     "internalType": "uint64"
+    }
+   ],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "queuedConfig",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "tuple",
+     "internalType": "struct ArraEventOracle.Config",
+     "components": [
+      {
+       "name": "settlers",
+       "type": "address[]",
+       "internalType": "address[]"
+      },
+      {
+       "name": "threshold",
+       "type": "uint8",
+       "internalType": "uint8"
+      },
+      {
+       "name": "disputeWindow",
+       "type": "uint64",
+       "internalType": "uint64"
+      },
+      {
+       "name": "eta",
+       "type": "uint64",
+       "internalType": "uint64"
+      }
+     ]
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "registerEvent",
+   "inputs": [
+    {
+     "name": "t",
+     "type": "tuple",
+     "internalType": "struct ArraEventOracle.Terms",
+     "components": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "internalType": "string"
+      },
+      {
+       "name": "source",
+       "type": "string",
+       "internalType": "string"
+      },
+      {
+       "name": "observeAfter",
+       "type": "uint64",
+       "internalType": "uint64"
+      },
+      {
+       "name": "resolveBy",
+       "type": "uint64",
+       "internalType": "uint64"
+      },
+      {
+       "name": "geminiEventId",
+       "type": "bytes32",
+       "internalType": "bytes32"
+      },
+      {
+       "name": "symbolHash",
+       "type": "bytes32",
+       "internalType": "bytes32"
+      }
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "renounceOwnership",
+   "inputs": [],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "settlers",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address[]",
+     "internalType": "address[]"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "stateOf",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "tuple",
+     "internalType": "struct ArraEventOracle.EventState",
+     "components": [
+      {
+       "name": "status",
+       "type": "uint8",
+       "internalType": "enum ArraEventOracle.Status"
+      },
+      {
+       "name": "outcome",
+       "type": "uint8",
+       "internalType": "enum ArraEventOracle.Outcome"
+      },
+      {
+       "name": "round",
+       "type": "uint32",
+       "internalType": "uint32"
+      },
+      {
+       "name": "finalizableAt",
+       "type": "uint64",
+       "internalType": "uint64"
+      },
+      {
+       "name": "evidenceHash",
+       "type": "bytes32",
+       "internalType": "bytes32"
+      }
+     ]
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "termsOf",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "tuple",
+     "internalType": "struct ArraEventOracle.Terms",
+     "components": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "internalType": "string"
+      },
+      {
+       "name": "source",
+       "type": "string",
+       "internalType": "string"
+      },
+      {
+       "name": "observeAfter",
+       "type": "uint64",
+       "internalType": "uint64"
+      },
+      {
+       "name": "resolveBy",
+       "type": "uint64",
+       "internalType": "uint64"
+      },
+      {
+       "name": "geminiEventId",
+       "type": "bytes32",
+       "internalType": "bytes32"
+      },
+      {
+       "name": "symbolHash",
+       "type": "bytes32",
+       "internalType": "bytes32"
+      }
+     ]
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "threshold",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint8",
+     "internalType": "uint8"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "transferOwnership",
+   "inputs": [
+    {
+     "name": "newOwner",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "veto",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "voidStale",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "vote",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    },
+    {
+     "name": "outcome",
+     "type": "uint8",
+     "internalType": "enum ArraEventOracle.Outcome"
+    },
+    {
+     "name": "evidenceHash",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "function",
+   "name": "votesFor",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    },
+    {
+     "name": "outcome",
+     "type": "uint8",
+     "internalType": "enum ArraEventOracle.Outcome"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint8",
+     "internalType": "uint8"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "event",
+   "name": "ConfigCancelled",
+   "inputs": [],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "ConfigExecuted",
+   "inputs": [
+    {
+     "name": "settlers",
+     "type": "address[]",
+     "indexed": false,
+     "internalType": "address[]"
+    },
+    {
+     "name": "threshold",
+     "type": "uint8",
+     "indexed": false,
+     "internalType": "uint8"
+    },
+    {
+     "name": "disputeWindow",
+     "type": "uint64",
+     "indexed": false,
+     "internalType": "uint64"
+    },
+    {
+     "name": "epoch",
+     "type": "uint64",
+     "indexed": false,
+     "internalType": "uint64"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "ConfigQueued",
+   "inputs": [
+    {
+     "name": "settlers",
+     "type": "address[]",
+     "indexed": false,
+     "internalType": "address[]"
+    },
+    {
+     "name": "threshold",
+     "type": "uint8",
+     "indexed": false,
+     "internalType": "uint8"
+    },
+    {
+     "name": "disputeWindow",
+     "type": "uint64",
+     "indexed": false,
+     "internalType": "uint64"
+    },
+    {
+     "name": "eta",
+     "type": "uint64",
+     "indexed": false,
+     "internalType": "uint64"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "EventRegistered",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "indexed": true,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "trigger",
+     "type": "string",
+     "indexed": false,
+     "internalType": "string"
+    },
+    {
+     "name": "source",
+     "type": "string",
+     "indexed": false,
+     "internalType": "string"
+    },
+    {
+     "name": "observeAfter",
+     "type": "uint64",
+     "indexed": false,
+     "internalType": "uint64"
+    },
+    {
+     "name": "resolveBy",
+     "type": "uint64",
+     "indexed": false,
+     "internalType": "uint64"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "Finalized",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "indexed": true,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "outcome",
+     "type": "uint8",
+     "indexed": false,
+     "internalType": "enum ArraEventOracle.Outcome"
+    },
+    {
+     "name": "evidenceHash",
+     "type": "bytes32",
+     "indexed": false,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "proven",
+     "type": "bool",
+     "indexed": false,
+     "internalType": "bool"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "Overturned",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "indexed": true,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "claimed",
+     "type": "uint8",
+     "indexed": false,
+     "internalType": "enum ArraEventOracle.Outcome"
+    },
+    {
+     "name": "newRound",
+     "type": "uint32",
+     "indexed": false,
+     "internalType": "uint32"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "OwnershipTransferStarted",
+   "inputs": [
+    {
+     "name": "previousOwner",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "newOwner",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "OwnershipTransferred",
+   "inputs": [
+    {
+     "name": "previousOwner",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "newOwner",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "Proposed",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "indexed": true,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "outcome",
+     "type": "uint8",
+     "indexed": false,
+     "internalType": "enum ArraEventOracle.Outcome"
+    },
+    {
+     "name": "evidenceHash",
+     "type": "bytes32",
+     "indexed": false,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "finalizableAt",
+     "type": "uint64",
+     "indexed": false,
+     "internalType": "uint64"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "Vetoed",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "indexed": true,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "newRound",
+     "type": "uint32",
+     "indexed": false,
+     "internalType": "uint32"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "Voted",
+   "inputs": [
+    {
+     "name": "eventId",
+     "type": "bytes32",
+     "indexed": true,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "settler",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "outcome",
+     "type": "uint8",
+     "indexed": false,
+     "internalType": "enum ArraEventOracle.Outcome"
+    },
+    {
+     "name": "evidenceHash",
+     "type": "bytes32",
+     "indexed": false,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "round",
+     "type": "uint32",
+     "indexed": false,
+     "internalType": "uint32"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "error",
+   "name": "AlreadyVoted",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "BadConfig",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "BadOutcome",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "BadTerms",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "ContradictsProof",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "NotOpen",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "NotProposed",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "NotSettler",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "NothingQueued",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "NothingToOverturn",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "OwnableInvalidOwner",
+   "inputs": [
+    {
+     "name": "owner",
+     "type": "address",
+     "internalType": "address"
+    }
+   ]
+  },
+  {
+   "type": "error",
+   "name": "OwnableUnauthorizedAccount",
+   "inputs": [
+    {
+     "name": "account",
+     "type": "address",
+     "internalType": "address"
+    }
+   ]
+  },
+  {
+   "type": "error",
+   "name": "ProofPending",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "TooEarly",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "TooLate",
+   "inputs": []
+  },
+  {
+   "type": "error",
+   "name": "UnknownEvent",
+   "inputs": []
+  }
+ ]
+}
